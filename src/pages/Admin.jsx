@@ -30,6 +30,7 @@ import {
   AlertTriangle,
   PackageCheck,
 } from "lucide-react";
+import BulkShadePicker from "../components/BulkShadePicker";
 
 const EMPTY_PRODUCT = {
   id: "",
@@ -397,6 +398,24 @@ export default function Admin() {
       ],
     }));
     setNewShade({ name: "", arabicName: "", hex: "#D98C8C", stock: 5 });
+  };
+  const addBulkShadesToEditing = (newShades) => {
+    if (!Array.isArray(newShades) || newShades.length === 0) return;
+
+    const formattedShades = newShades.map((shade, index) => {
+      const cleanName = (shade.name || `درجة ${index + 1}`).trim();
+      return {
+        name: cleanName,
+        arabicName: (shade.arabicName || cleanName).trim(),
+        hex: shade.hex || "#D8A48F",
+        stock: Math.max(0, Number(shade.stock ?? 5)),
+      };
+    });
+
+    setEditingProduct((prev) => ({
+      ...prev,
+      shades: [...(prev.shades || []), ...formattedShades],
+    }));
   };
 
   const updateShadeStock = (idx, value) => {
@@ -1358,6 +1377,9 @@ export default function Admin() {
           {/* ================= 4. الطلبات ================= */}
           {activeTab === "orders" && (
             <div className="space-y-4">
+              <div className="mb-3">
+                <BulkShadePicker onAddShades={addBulkShadesToEditing} />
+              </div>
               <div className="flex flex-wrap gap-2">
                 <button
                   onClick={() => setOrderStatusFilter("all")}
