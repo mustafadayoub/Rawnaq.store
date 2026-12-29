@@ -1377,9 +1377,7 @@ export default function Admin() {
           {/* ================= 4. الطلبات ================= */}
           {activeTab === "orders" && (
             <div className="space-y-4">
-              <div className="mb-3">
-                <BulkShadePicker onAddShades={addBulkShadesToEditing} />
-              </div>
+              
               <div className="flex flex-wrap gap-2">
                 <button
                   onClick={() => setOrderStatusFilter("all")}
@@ -2043,6 +2041,10 @@ export default function Admin() {
                   </div>
                 ))}
               </div>
+                            <div className="mb-3">
+                <BulkShadePicker onAddShades={addBulkShadesToEditing} />
+              </div>
+
               <div className="flex flex-wrap gap-2">
                 <input
                   type="color"
