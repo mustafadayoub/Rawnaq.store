@@ -95,7 +95,8 @@ function getFirstAvailableShade(product) {
 export default function App() {
   const [searchParams, setSearchParams] = useSearchParams();
 
-  const [products, setProducts] = useState(DEFAULT_PRODUCTS);
+const [products, setProducts] = useState([]);
+const [loadingProducts, setLoadingProducts] = useState(true);
   const [categories, setCategories] = useState(
     DEFAULT_CATEGORIES.filter((c) => c.id !== "all")
   );
@@ -177,7 +178,7 @@ export default function App() {
           supabase.from("store_settings").select("*").eq("id", 1).maybeSingle(),
         ]);
 
-        if (!prodRes.error && prodRes.data && prodRes.data.length > 0) {
+        if (!prodRes.error && prodRes.data ) {
           setProducts(
             prodRes.data.map((p) => ({
               ...p,
@@ -241,8 +242,11 @@ export default function App() {
           }));
         }
       } catch (err) {
-        console.error("Error loading Supabase data:", err);
-      }
+  console.error("Error loading Supabase data:", err);
+} finally {
+  setLoadingProducts(false);
+}
+
     }
 
     loadStoreData();

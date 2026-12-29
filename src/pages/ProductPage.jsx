@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import { supabase } from "../lib/supabase";
 import {
-  PRODUCTS as DEFAULT_PRODUCTS,
+ 
   STORE_CONFIG as DEFAULT_STORE_CONFIG,
 } from "../data/storeData";
 import {
@@ -123,10 +123,7 @@ export default function ProductPage() {
         }
 
         let found = prodRes.data ? mapDbProduct(prodRes.data) : null;
-        if (!found) {
-          const fallback = DEFAULT_PRODUCTS.find((p) => p.id === id);
-          if (fallback) found = mapDbProduct(fallback);
-        }
+        
 
         if (found) {
           setProduct(found);
@@ -146,18 +143,9 @@ export default function ProductPage() {
             .limit(4);
 
           if (mounted) {
-            if (relData && relData.length > 0) {
-              setRelatedProducts(relData.map(mapDbProduct));
-            } else {
-              setRelatedProducts(
-                DEFAULT_PRODUCTS.filter(
-                  (p) => p.category === found.category && p.id !== found.id
-                )
-                  .slice(0, 4)
-                  .map(mapDbProduct)
-              );
-            }
-          }
+  setRelatedProducts(relData ? relData.map(mapDbProduct) : []);
+}
+
         } else {
           setProduct(null);
         }
